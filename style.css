@@ -1,0 +1,1473 @@
+/* =====================================================
+   FINSMART - MAIN STYLES
+   ===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #172b4d;
+  --green: #149b79;
+  --green-dark: #087b60;
+  --bg: #f4f7fb;
+  --muted: #7d8a9b;
+  --border: #e5eee9;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+.sidebar {
+  width: 245px;
+  background: #fff;
+  padding: 30px 20px;
+  border-right: 1px solid #e9edf4;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  z-index: 1000;
+}
+
+.sidebar h2 {
+  color: var(--green);
+  margin-bottom: 35px;
+  font-size: 25px;
+}
+
+.menu-title {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #64748b;
+  padding: 14px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #e5f7f1;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.sidebar-note {
+  margin-top: auto;
+  padding: 18px;
+  background: #effaf5;
+  border-radius: 14px;
+  line-height: 1.6;
+}
+
+.sidebar-note h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.sidebar-note p {
+  font-size: 12px;
+  color: #64748b;
+}
+
+
+/* =====================================================
+   MAIN DASHBOARD
+   ===================================================== */
+
+main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  min-width: 0;
+  padding: 35px;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+header > div {
+  min-width: 0;
+}
+
+header h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+header p,
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.profile {
+  border: none;
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   MONTHLY BUDGET FORM
+   ===================================================== */
+
+.budget-form {
+  margin-bottom: 24px;
+}
+
+.budget-form form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.budget-form label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.budget-form input {
+  width: 100%;
+}
+
+
+/* =====================================================
+   DASHBOARD STAT CARDS
+   ===================================================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat,
+.panel,
+.custom-goal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 4px 18px rgba(30, 50, 80, 0.05);
+}
+
+.stat {
+  border-top: 4px solid var(--green);
+  min-width: 0;
+}
+
+.stat.expense {
+  border-top-color: #f0a35b;
+}
+
+.stat.savings {
+  border-top-color: #6a91ed;
+}
+
+.stat.remaining {
+  border-top-color: #a78bfa;
+}
+
+.stat p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.stat h2 {
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+
+/* =====================================================
+   CHARTS
+   ===================================================== */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.content-grid .panel {
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.panel canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 20px;
+}
+
+
+/* =====================================================
+   EXPENSES + SAVINGS
+   ===================================================== */
+
+.lower-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+button {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   GENERAL FORMS
+   ===================================================== */
+
+input,
+select,
+textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce4ed;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+
+/* =====================================================
+   EXPENSE FORM
+   ===================================================== */
+
+#expenseForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+#expenseForm[hidden] {
+  display: none;
+}
+
+#expenseForm input,
+#expenseForm select {
+  flex: 1 1 120px;
+}
+
+#expenseForm button {
+  flex: 1 1 100%;
+}
+
+
+/* =====================================================
+   TRANSACTIONS
+   ===================================================== */
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.transaction p {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.transaction small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.amount {
+  color: #df665e;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.delete-button {
+  background: #ffe5e5;
+  color: #c62828;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.delete-button:hover {
+  background: #ffcaca;
+}
+
+
+/* =====================================================
+   RECURRING EXPENSES
+   ===================================================== */
+
+.recurring-section {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid #edf0f5;
+}
+
+.recurring-section h2 {
+  margin-bottom: 18px;
+}
+
+.recurring-section label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recurring-section button {
+  margin-top: 15px;
+}
+
+#recurringList {
+  margin-top: 20px;
+}
+
+
+/* =====================================================
+   SAVINGS PROGRESS
+   ===================================================== */
+
+.progress {
+  height: 10px;
+  border-radius: 20px;
+  background: #e8edf4;
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+
+.progress div {
+  height: 100%;
+  width: 65%;
+  background: var(--green);
+  border-radius: inherit;
+}
+
+.panel small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.panel hr {
+  border: 0;
+  border-top: 1px solid #edf0f5;
+  margin: 24px 0;
+}
+
+.panel h4 {
+  margin: 16px 0 8px;
+}
+
+
+/* =====================================================
+   CUSTOM SAVINGS GOAL
+   ===================================================== */
+
+.custom-goal {
+  max-width: 100%;
+  margin: 24px 0;
+  border: 1px solid #e2eee7;
+}
+
+.custom-goal h3 {
+  color: #176b52;
+  margin-bottom: 18px;
+}
+
+#goalForm {
+  display: grid;
+  gap: 12px;
+}
+
+#goalForm input {
+  width: 100%;
+}
+
+#goalForm button {
+  justify-self: start;
+}
+
+#customGoalsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.goal-card {
+  padding: 20px;
+  background: linear-gradient(145deg, #fff, #f2faf6);
+  border: 1px solid #dceee4;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(23, 107, 82, 0.07);
+}
+
+.goal-card h3 {
+  color: #176b52;
+  overflow-wrap: anywhere;
+}
+
+.goal-card progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 12px;
+  accent-color: #16845f;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+  text-align: center;
+  padding: 24px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   LOGIN / CREATE ACCOUNT
+   ===================================================== */
+
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  background: #f5f8f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.auth-box {
+  width: 400px;
+  max-width: 100%;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.auth-box h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #777;
+}
+
+.auth-box h2 {
+  margin-bottom: 8px;
+}
+
+.auth-box label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+}
+
+.auth-box form button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+}
+
+#loginStatus,
+#accountStatus {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+
+/* =====================================================
+   FEEDBACK
+   ===================================================== */
+
+.feedback-section {
+  width: calc(100% - 245px);
+  margin-left: 245px;
+  padding: 26px 35px;
+  background: white;
+  border-top: 1px solid #e5eee9;
+}
+
+.feedback-section h2 {
+  color: #174d3a;
+  margin-bottom: 20px;
+}
+
+.feedback-section label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 600;
+}
+
+.feedback-section select,
+.feedback-section textarea {
+  width: 100%;
+  max-width: 700px;
+}
+
+.feedback-section textarea {
+  resize: vertical;
+}
+
+#submitFeedbackBtn {
+  margin-top: 18px;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  main {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+    padding: 24px;
+  }
+
+  .feedback-section {
+    width: calc(100% - 200px);
+    margin-left: 200px;
+    padding: 24px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-grid,
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 18px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 10px;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+  main {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .cards,
+  .content-grid,
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat h2 {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #expenseForm {
+    flex-direction: column;
+  }
+
+  #expenseForm input,
+  #expenseForm select,
+  #expenseForm button {
+    width: 100%;
+    flex: none;
+  }
+
+  .feedback-section {
+    width: 100%;
+    margin-left: 0;
+    padding: 18px;
+  }
+
+  .custom-goal {
+    padding: 18px;
+  }
+
+  #goalForm button {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  main {
+    padding: 12px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .auth-box {
+    padding: 25px;
+  }
+}
+/* ===== FINAL FEEDBACK ALIGNMENT FIX ===== */
+
+#feedbackSection {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0 0 0;
+    padding: 26px;
+    box-sizing: border-box;
+    position: relative;
+    left: 0;
+    right: 0;
+}
+
+#feedbackSection select,
+#feedbackSection textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#feedbackSection button {
+    display: block;
+    margin-left: 0;
+}
+
+@media (max-width: 768px) {
+    #feedbackSection {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 18px;
+    }
+}
+/* =========================================================
+   ✨ FinSmart Attractive Dashboard Upgrade
+   ========================================================= */
+
+/* ---------- Dashboard Background ---------- */
+
+#dashboard {
+    background: linear-gradient(135deg, #f5faf8 0%, #f4f7fb 100%);
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar Upgrade ---------- */
+
+.sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%);
+    box-shadow: 4px 0 20px rgba(23, 107, 82, 0.06);
+    z-index: 100;
+}
+
+.sidebar h2 {
+    font-size: 27px;
+    letter-spacing: -0.5px;
+}
+
+.sidebar a {
+    transition: all 0.25s ease;
+}
+
+.sidebar a:hover {
+    transform: translateX(4px);
+}
+
+.sidebar a.active {
+    box-shadow: 0 5px 15px rgba(20, 155, 121, 0.12);
+}
+
+/* ---------- Header ---------- */
+
+#dashboard header {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 22px 25px;
+    border-radius: 18px;
+    border: 1px solid #e5eee9;
+    box-shadow: 0 5px 20px rgba(25, 75, 55, 0.05);
+    margin-bottom: 25px;
+}
+
+#dashboard header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #176b52, #149b79);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#dashboard header p {
+    font-size: 14px;
+}
+
+/* ---------- Account / Logout Buttons ---------- */
+
+.profile {
+    background: #effaf5;
+    color: #176b52;
+    border: 1px solid #d7eee4;
+    padding: 11px 15px;
+    border-radius: 10px;
+}
+
+.profile:hover {
+    background: #dff5ec;
+    color: #087b60;
+}
+
+/* ---------- Budget Form ---------- */
+
+.budget-form {
+    background: linear-gradient(135deg, #ffffff, #f2faf6);
+    border: 1px solid #dceee4;
+    box-shadow: 0 8px 25px rgba(23, 107, 82, 0.07);
+}
+
+.budget-form h2 {
+    color: #176b52;
+}
+
+#budgetForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+#budgetForm label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #355447;
+}
+
+#budgetForm input {
+    margin-top: 7px;
+}
+
+#budgetForm button {
+    height: 44px;
+    white-space: nowrap;
+}
+
+/* ---------- Dashboard Statistic Cards ---------- */
+
+.cards {
+    gap: 20px;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e5eee9;
+    box-shadow: 0 8px 25px rgba(25, 75, 55, 0.06);
+    transition: all 0.25s ease;
+}
+
+.stat::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    right: -25px;
+    top: -25px;
+    background: rgba(20, 155, 121, 0.07);
+    border-radius: 50%;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(25, 75, 55, 0.11);
+}
+
+.stat p {
+    font-weight: 600;
+}
+
+.stat h2 {
+    font-size: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Individual card accents */
+
+.stat.income {
+    border-top: 4px solid #149b79;
+}
+
+.stat.expense {
+    border-top: 4px solid #f0a35b;
+}
+
+.stat.savings {
+    border-top: 4px solid #6a91ed;
+}
+
+.stat.remaining {
+    border-top: 4px solid #a78bfa;
+}
+
+/* Registered Users card */
+
+#registeredUsers {
+    color: #176b52;
+}
+
+/* ---------- Main Dashboard Panels ---------- */
+
+#dashboard .panel {
+    border: 1px solid #e3eee8;
+    box-shadow: 0 7px 25px rgba(25, 75, 55, 0.055);
+    transition: all 0.25s ease;
+}
+
+#dashboard .panel:hover {
+    box-shadow: 0 12px 30px rgba(25, 75, 55, 0.09);
+}
+
+/* ---------- Chart Panels ---------- */
+
+#dashboard .content-grid .panel {
+    background: linear-gradient(145deg, #ffffff, #fbfefd);
+}
+
+#dashboard .content-grid .panel h2 {
+    color: #174d3a;
+}
+
+/* ---------- Recent Expenses ---------- */
+
+#expenses {
+    background: #ffffff;
+}
+
+#expenses .panel-heading {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf2ef;
+}
+
+#addButton {
+    background: linear-gradient(135deg, #149b79, #087b60);
+    box-shadow: 0 5px 12px rgba(20, 155, 121, 0.18);
+}
+
+#addButton:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Expense Rows ---------- */
+
+.transaction {
+    padding: 17px 10px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.transaction:hover {
+    background: #f5faf8;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.amount {
+    font-size: 14px;
+}
+
+/* ---------- Delete Button ---------- */
+
+.delete-button {
+    transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Savings Goal ---------- */
+
+#savings {
+    background: linear-gradient(145deg, #ffffff, #f4fbf8);
+}
+
+#savings h2 {
+    color: #176b52;
+}
+
+/*
+/* =========================================================
+   🌿 FinSmart Creative FinTech Dashboard
+   ========================================================= */
+
+/* ---------- Overall Background ---------- */
+
+#dashboard {
+    background:
+        radial-gradient(circle at 85% 5%, rgba(20,155,121,0.10), transparent 25%),
+        radial-gradient(circle at 20% 30%, rgba(106,145,237,0.06), transparent 25%),
+        #f5f9f7;
+    min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+
+#dashboard header {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 30px;
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, #ffffff 0%, #effaf5 100%);
+    border: 1px solid #dceee6;
+    box-shadow: 0 10px 35px rgba(23,107,82,0.08);
+}
+
+#dashboard header::after {
+    content: "₹";
+    position: absolute;
+    right: 35px;
+    top: -35px;
+    font-size: 150px;
+    font-weight: 800;
+    color: rgba(20,155,121,0.055);
+    pointer-events: none;
+}
+
+#dashboard header h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 31px;
+    letter-spacing: -1px;
+    color: #174d3a;
+}
+
+#dashboard header p {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Account Buttons ---------- */
+
+#dashboard header .profile {
+    position: relative;
+    z-index: 5;
+    border: 1px solid #d8eee4;
+    background: #ffffff;
+    color: #176b52;
+    box-shadow: 0 4px 12px rgba(23,107,82,0.06);
+}
+
+#dashboard header .profile:hover {
+    background: #eaf8f2;
+}
+
+/* ---------- Budget Section ---------- */
+
+.budget-form {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff, #edf9f4);
+    border: 1px solid #d8eee4;
+    box-shadow: 0 10px 30px rgba(23,107,82,0.07);
+}
+
+.budget-form::before {
+    content: "💰";
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 65px;
+    opacity: 0.10;
+}
+
+.budget-form h2 {
+    color: #176b52;
+}
+
+/* ---------- Statistic Cards ---------- */
+
+.cards {
+    gap: 20px;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e1ece7;
+    border-top-width: 4px;
+    border-radius: 20px;
+    padding: 25px;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 8px 25px rgba(25,75,55,0.065);
+    transition: all 0.3s ease;
+}
+
+/* Decorative circle */
+
+.stat::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -45px;
+    top: -45px;
+    border-radius: 50%;
+    background: rgba(20,155,121,0.07);
+}
+
+/* Small decorative circle */
+
+.stat::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    right: 25px;
+    bottom: 20px;
+    border-radius: 50%;
+    background: rgba(20,155,121,0.05);
+}
+
+.stat:hover {
+    transform: translateY(-7px) scale(1.01);
+    box-shadow: 0 18px 35px rgba(25,75,55,0.12);
+}
+
+.stat h2,
+.stat p,
+.stat span {
+    position: relative;
+    z-index: 2;
+}
+
+.stat h2 {
+    font-size: 29px;
+    letter-spacing: -0.5px;
+}
+
+/* Different card personalities */
+
+.stat.income {
+    border-top-color: #149b79;
+}
+
+.stat.income::before {
+    background: rgba(20,155,121,0.10);
+}
+
+.stat.expense {
+    border-top-color: #f0a35b;
+}
+
+.stat.expense::before {
+    background: rgba(240,163,91,0.10);
+}
+
+.stat.savings {
+    border-top-color: #6a91ed;
+}
+
+.stat.savings::before {
+    background: rgba(106,145,237,0.10);
+}
+
+.stat.remaining {
+    border-top-color: #a78bfa;
+}
+
+.stat.remaining::before {
+    background: rgba(167,139,250,0.10);
+}
+
+/* Registered Users */
+
+#registeredUsers {
+    color: #149b79;
+}
+
+/* ---------- Panels ---------- */
+
+#dashboard .panel {
+    border: 1px solid #e1ece7;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 8px 28px rgba(25,75,55,0.055);
+}
+
+#dashboard .panel:hover {
+    box-shadow: 0 15px 35px rgba(25,75,55,0.09);
+}
+
+/* ---------- Chart Titles ---------- */
+
+#dashboard .content-grid .panel h2 {
+    font-size: 21px;
+    color: #174d3a;
+}
+
+#dashboard .content-grid .panel .muted {
+    color: #82918a;
+}
+
+/* ---------- Expense Section ---------- */
+
+#expenses {
+    background:
+        linear-gradient(145deg, #ffffff, #fbfefd);
+}
+
+#expenses .panel-heading {
+    border-bottom: 1px solid #edf2ef;
+    padding-bottom: 18px;
+}
+
+#addButton {
+    background: linear-gradient(135deg, #149b79, #087b60);
+    box-shadow: 0 6px 15px rgba(20,155,121,0.20);
+}
+
+#addButton:hover {
+    box-shadow: 0 9px 20px rgba(20,155,121,0.28);
+}
+
+/* ---------- Expense Rows ---------- */
+
+.transaction {
+    margin: 5px 0;
+    padding: 15px;
+    border-radius: 12px;
+    border-bottom: none;
+    transition: all 0.2s ease;
+}
+
+.transaction:hover {
+    background: #f1faf6;
+    transform: translateX(4px);
+}
+
+/* ---------- Savings ---------- */
+
+#savings {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(20,155,121,0.08), transparent 35%),
+        #ffffff;
+}
+
+#savings h2 {
+    color: #176b52;
+}
+
+.progress {
+    height: 13px;
+    background: #e6f0eb;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.progress div {
+    background:
+        linear-gradient(90deg, #149b79, #50d2a6);
+    box-shadow: 0 2px 10px rgba(20,155,121,0.25);
+}
+
+/* ---------- Custom Goal ---------- */
+
+.custom-goal {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, #ffffff, #f0faf6);
+    border: 1px solid #dceee4;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(23,107,82,0.07);
+}
+
+.custom-goal::after {
+    content: "🎯";
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    font-size: 55px;
+    opacity: 0.10;
+}
+
+.custom-goal h3 {
+    position: relative;
+    z-index: 2;
+    color: #176b52;
+}
+
+/* ---------- Goal Cards ---------- */
+
+.goal-card {
+    border-radius: 18px;
+    border: 1px solid #dceee4;
+    background: linear-gradient(145deg, #ffffff, #f3faf7);
+    box-shadow: 0 7px 20px rgba(23,107,82,0.07);
+}
+
+.goal-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ---------- Recurring Expenses ---------- */
+
+.recurring-section {
+    background:
+        linear-gradient(135deg, #f8fcfa, #ffffff);
+    border: 1px solid #dfebe5;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.recurring-section h2 {
+    color: #176b52;
+}
+
+/* ---------- Financial Literacy ---------- */
+
+#literacy {
+    color: #176b52;
+}
+
+#savings hr {
+    border-color: #e5eee9;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Feedback ---------- */
+
+#feedbackSection {
+    background:
+        linear-gradient(135deg, #ffffff, #f1faf6);
+    border: 1px solid #dceee4;
+    box-shadow: 0 10px 30px rgba(23,107,82,0.07);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    color: #7d8a9b;
+    opacity: 0.9;
+}
+
+/* =========================================================
+   📱 Mobile
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    #dashboard header {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    #dashboard header h1 {
+        font-size: 25px;
+    }
+
+    .stat {
+        border-radius: 17px;
+    }
+
+    .stat:hover {
+        transform: none;
+    }
+
+    .transaction:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FinSmart - Budget Planner</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+
+  <aside class="sidebar">
+
+    <h2>💰 FinSmart</h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a class="active" href="#dashboard">▦ Dashboard</a>
+
+    <a href="#budget">◷ My Budget</a>
+
+    <a href="#expenses">↗ Expenses</a>
+
+    <a href="#savings">🎯 Savings Goals</a>
+
+    <a href="#literacy">📚 Financial Literacy</a>
+
+    <div class="sidebar-note">
+
+      <h3>💡 Money Tip</h3>
+
+      <p>
+        Save a little today to build a better tomorrow!
+      </p>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =====================================================
+       DASHBOARD
+  ====================================================== -->
+
+  <main id="dashboard" hidden>
+
+    <!-- HEADER -->
+
+    <header>
+
+      <div>
+
+        <h1>Smart Financial Planner</h1>
+
+        <p>
+          Let's plan your money.
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+          class="profile"
+          id="accountButton"
+          type="button"
+        >
+          👤 My Account
+        </button>
+
+        <button
+          class="profile"
+          id="logoutButton"
+          type="button"
+        >
+          🚪 Logout
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MONTHLY BUDGET
+    ====================================================== -->
+
+    <section class="panel budget-form" id="budget">
+
+      <h2>💰 Set Your Monthly Budget</h2>
+
+      <p class="muted">
+        Enter your income and savings target.
+      </p>
+
+      <form id="budgetForm">
+
+        <label for="monthlyIncomeInput">
+          Monthly Income (₹)
+        </label>
+
+        <input
+          type="number"
+          id="monthlyIncomeInput"
+          min="1"
+          placeholder="Enter monthly income"
+          required
+        >
+
+        <label for="savingsInput">
+          Savings Target (₹)
+        </label>
+
+        <input
+          type="number"
+          id="savingsInput"
+          min="0"
+          placeholder="Enter savings target"
+          required
+        >
+
+        <button type="submit">
+          Save Monthly Budget
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- =====================================================
+         DASHBOARD STAT CARDS
+    ====================================================== -->
+
+    <section class="cards">
+
+      <!-- Monthly Income -->
+
+      <article class="stat income">
+
+        <p>Monthly Income</p>
+
+        <h2 id="income">
+          ₹25,000
+        </h2>
+
+        <span>
+          💵 Your total income
+        </span>
+
+      </article>
+
+
+      <!-- Total Expenses -->
+
+      <article class="stat expense">
+
+        <p>Total Expenses</p>
+
+        <h2 id="totalExpense">
+          ₹12,450
+        </h2>
+
+        <span>
+          🛍️ Your spending
+        </span>
+
+      </article>
+
+
+      <!-- Total Savings -->
+
+      <article class="stat savings">
+
+        <p>Total Savings</p>
+
+        <h2 id="totalSavings">
+          ₹8,000
+        </h2>
+
+        <span>
+          🌱 Keep growing!
+        </span>
+
+      </article>
+
+
+      <!-- Remaining Budget -->
+
+      <article class="stat remaining">
+
+        <p>Remaining Budget</p>
+
+        <h2 id="remaining">
+          ₹4,550
+        </h2>
+
+        <span>
+          ✨ Available balance
+        </span>
+
+      </article>
+
+
+      <!-- Registered Users -->
+
+      <article class="stat">
+
+        <p>Registered Users</p>
+
+        <h2 id="registeredUsers">
+          0
+        </h2>
+
+        <span>
+          👥 Total FinSmart accounts
+        </span>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         CHARTS
+    ====================================================== -->
+
+    <section class="content-grid">
+
+      <!-- Monthly Overview -->
+
+      <article class="panel">
+
+        <h2>
+          Monthly Overview
+        </h2>
+
+        <p class="muted">
+          Income vs expenses
+        </p>
+
+        <canvas id="budgetChart"></canvas>
+
+      </article>
+
+
+      <!-- Spending Breakdown -->
+
+      <article class="panel">
+
+        <h2>
+          Spending Breakdown
+        </h2>
+
+        <p class="muted">
+          Where your money goes
+        </p>
+
+        <canvas id="categoryChart"></canvas>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         RECENT EXPENSES + SAVINGS
+    ====================================================== -->
+
+    <section class="content-grid lower-grid">
+
+
+      <!-- =================================================
+           RECENT EXPENSES
+      ================================================== -->
+
+      <article class="panel" id="expenses">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <h2>
+              Recent Expenses
+            </h2>
+
+            <p class="muted">
+              Track your daily spending
+            </p>
+
+          </div>
+
+          <button id="addButton">
+            + Add Expense
+          </button>
+
+        </div>
+
+
+        <!-- Add Expense Form -->
+
+        <form id="expenseForm" hidden>
+
+          <input
+            id="expenseName"
+            placeholder="Expense name"
+            required
+          >
+
+          <input
+            id="expenseAmount"
+            type="number"
+            min="1"
+            placeholder="Amount in ₹"
+            required
+          >
+
+          <select id="expenseCategory">
+
+            <option value="Food">
+              Food
+            </option>
+
+            <option value="Transport">
+              Transport
+            </option>
+
+            <option value="Bills">
+              Bills
+            </option>
+
+            <option value="Shopping">
+              Shopping
+            </option>
+
+            <option value="Other">
+              Other
+            </option>
+
+          </select>
+
+          <button type="submit">
+            Save
+          </button>
+
+        </form>
+
+
+        <!-- =================================================
+             RECURRING EXPENSES
+        ================================================== -->
+
+        <section class="recurring-section">
+
+          <h2>
+            🔁 Recurring Expenses
+          </h2>
+
+
+          <label for="recurringFrequency">
+            Repeat Frequency
+          </label>
+
+          <select id="recurringFrequency">
+
+            <option value="weekly">
+              Weekly
+            </option>
+
+            <option
+              value="monthly"
+              selected
+            >
+              Monthly
+            </option>
+
+          </select>
+
+
+          <label for="recurringDescription">
+            Expense Name
+          </label>
+
+          <input
+            type="text"
+            id="recurringDescription"
+            placeholder="e.g. Hostel Rent"
+          >
+
+
+          <label for="recurringAmount">
+            Amount (₹)
+          </label>
+
+          <input
+            type="number"
+            id="recurringAmount"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter amount"
+          >
+
+
+          <button
+            type="button"
+            id="addRecurringBtn"
+          >
+            Add Recurring Expense
+          </button>
+
+
+          <div id="recurringList"></div>
+
+        </section>
+
+
+        <!-- Transaction List -->
+
+        <div id="transactionList"></div>
+
+      </article>
+
+
+      <!-- =================================================
+           SAVINGS GOAL + FINANCIAL LITERACY
+      ================================================== -->
+
+      <article class="panel" id="savings">
+
+        <h2>
+          🎯 Savings Goal
+        </h2>
+
+        <p>
+          Emergency Fund
+        </p>
+
+        <h2>
+          ₹6,500
+          <small>
+            of ₹10,000
+          </small>
+        </h2>
+
+
+        <div class="progress">
+
+          <div></div>
+
+        </div>
+
+
+        <p class="muted">
+          65% completed — you're doing great!
+        </p>
+
+
+        <hr>
+
+
+        <!-- Financial Literacy -->
+
+        <h3 id="literacy">
+          📚 Financial Literacy
+        </h3>
+
+        <h4>
+          The 50/30/20 Rule
+        </h4>
+
+        <p class="muted">
+
+          Spend 50% on needs,
+          30% on wants,
+          and aim to save 20%
+          of your income.
+
+        </p>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         CUSTOM SAVINGS GOAL
+    ====================================================== -->
+
+    <div class="custom-goal">
+
+      <h3>
+        🎯 Create Your Own Savings Goal
+      </h3>
+
+
+      <form id="goalForm">
+
+        <input
+          type="text"
+          id="goalName"
+          placeholder="Enter your goal name"
+          required
+        >
+
+
+        <input
+          type="number"
+          id="targetAmount"
+          placeholder="Target amount (₹)"
+          min="1"
+          required
+        >
+
+
+        <input
+          type="number"
+          id="savedAmount"
+          placeholder="Amount already saved (₹)"
+          min="0"
+          value="0"
+          required
+        >
+
+
+        <input
+          type="date"
+          id="targetDate"
+          required
+        >
+
+
+        <button type="submit">
+          + Add Savings Goal
+        </button>
+
+      </form>
+
+
+      <div id="customGoalsList"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FEEDBACK
+    ====================================================== -->
+
+    <section
+      class="feedback-section"
+      id="feedbackSection"
+    >
+
+      <h2>
+        💬 Share Your Feedback
+      </h2>
+
+
+      <label for="feedbackType">
+        Feedback Type
+      </label>
+
+      <select id="feedbackType">
+
+        <option value="Suggestion">
+          Suggestion
+        </option>
+
+        <option value="Bug Report">
+          Bug Report
+        </option>
+
+        <option value="General Feedback">
+          General Feedback
+        </option>
+
+      </select>
+
+
+      <label for="feedbackRating">
+        Rate FinSmart (1–5)
+      </label>
+
+      <select id="feedbackRating">
+
+        <option value="5">
+          ⭐⭐⭐⭐⭐ - Excellent
+        </option>
+
+        <option value="4">
+          ⭐⭐⭐⭐ - Good
+        </option>
+
+        <option value="3">
+          ⭐⭐⭐ - Average
+        </option>
+
+        <option value="2">
+          ⭐⭐ - Poor
+        </option>
+
+        <option value="1">
+          ⭐ - Very Poor
+        </option>
+
+      </select>
+
+
+      <label for="feedbackMessage">
+        Your Comments
+      </label>
+
+      <textarea
+        id="feedbackMessage"
+        placeholder="Tell us what we can improve..."
+        rows="4"
+        required
+      ></textarea>
+
+
+      <button
+        type="button"
+        id="submitFeedbackBtn"
+      >
+        Submit Feedback
+      </button>
+
+
+      <p id="feedbackStatus"></p>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+      FinSmart © 2026 |
+      Plan wisely. Save consistently.
+
+    </footer>
+
+  </main>
+
+
+  <!-- =====================================================
+       LOGIN / CREATE ACCOUNT
+  ====================================================== -->
+
+  <div
+    id="authScreen"
+    class="auth-screen"
+  >
+
+    <div class="auth-box">
+
+
+      <!-- FinSmart Logo -->
+
+      <h1>
+        💰 FinSmart
+      </h1>
+
+      <p class="auth-subtitle">
+        Smart Financial Planner
+      </p>
+
+
+      <!-- =================================================
+           LOGIN SECTION
+      ================================================== -->
+
+      <div id="loginSection">
+
+        <h2>
+          👤 Welcome Back
+        </h2>
+
+        <p>
+          Login to manage your finances.
+        </p>
+
+
+        <form id="loginForm">
+
+
+          <label for="loginEmail">
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+          >
+
+
+          <label for="loginPassword">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+          >
+
+
+          <button type="submit">
+            Login
+          </button>
+
+
+          <p id="loginStatus"></p>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+          Don't have an account?
+
+          <button
+            type="button"
+            id="showSignup"
+          >
+            Create Account
+          </button>
+
+        </p>
+
+      </div>
+
+
+      <!-- =================================================
+           SIGNUP SECTION
+      ================================================== -->
+
+      <div
+        id="signupSection"
+        hidden
+      >
+
+        <h2>
+          📝 Create Account
+        </h2>
+
+        <p>
+          Create your FinSmart account.
+        </p>
+
+
+        <form id="signupForm">
+
+
+          <label for="signupName">
+            Full Name
+          </label>
+
+          <input
+            type="text"
+            id="signupName"
+            placeholder="Enter your name"
+            required
+          >
+
+
+          <label for="signupEmail">
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="Enter your email"
+            required
+          >
+
+
+          <label for="signupPassword">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Create a password"
+            required
+          >
+
+
+          <label for="confirmPassword">
+            Confirm Password
+          </label>
+
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            required
+          >
+
+
+          <button type="submit">
+            Create Account
+          </button>
+
+
+          <p id="accountStatus"></p>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+          Already have an account?
+
+          <button
+            type="button"
+            id="showLogin"
+          >
+            Back to Login
+          </button>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
